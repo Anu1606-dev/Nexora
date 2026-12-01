@@ -13,12 +13,12 @@ groups:
       - alert: NexoraHighErrorRate
         expr: |
           (
-            sum(rate(nexora_simulation_requests_total{status_code=~"5.."}[1m]))
+            sum(rate(nexora_simulation_requests_total{scenario="high_error_rate",status_code=~"5.."}[1m]))
             /
-            clamp_min(sum(rate(nexora_simulation_requests_total[1m])), 0.001)
+            clamp_min(sum(rate(nexora_simulation_requests_total{scenario="high_error_rate"}[1m])), 0.001)
           ) > 0.20
           and
-          sum(increase(nexora_simulation_requests_total[1m])) >= 5
+          sum(increase(nexora_simulation_requests_total{scenario="high_error_rate"}[1m])) >= 5
         for: 30s
         labels:
           severity: high
