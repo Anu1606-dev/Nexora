@@ -10,10 +10,21 @@ class IncidentAnalysisRequest(BaseModel):
     evidence: list[str] = Field(default_factory=list, max_length=20)
 
 
-class IncidentAnalysisResponse(BaseModel):
+class GeminiAnalysisResponse(BaseModel):
     summary: str
     observed_facts: list[str]
     possible_root_causes: list[str]
     recommended_checks: list[str]
     safety_notes: list[str]
     advisory_only: bool = True
+
+
+class RunbookReference(BaseModel):
+    source: str
+    section: str
+    relevance_score: float
+    excerpt: str
+
+
+class IncidentAnalysisResponse(GeminiAnalysisResponse):
+    runbook_references: list[RunbookReference] = Field(default_factory=list)
