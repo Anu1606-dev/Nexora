@@ -1,0 +1,42 @@
+groups:
+  - name: nexora-incident-alerts
+    rules:
+      - alert: NexoraServiceUnavailable
+        expr: nexora_simulation_scenario_active{scenario="service_unavailable"} == 1
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Nexora checkout service unavailable"
+          description: "The service-unavailable simulation is active."
+
+      - alert: NexoraHighErrorRate
+        expr: |
+          (
+            sum(rate(nexora_simulation_requests_total{status_code=~"5.."}[1m]))
+            /
+            clamp_min(sum(rate(nexora_simulation_requests_total[1m])), 0.001)
+          ) > 0.20
+          and
+          sum(increase(nexora_simulation_requests_total[1m])) >= 5
+        for: 30s
+        labels:
+          severity: high
+        annotations:
+          summary: "Nexora elevated error rate"
+          description: "More than 20 percent of demo requests are failing."
+
+      - alert: NexoraHighLatency
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le) (
+              rate(nexora_simulation_request_duration_seconds_bucket{scenario="high_latency"}[1m])
+            )
+          ) > 1
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Nexora high response latency"
+          description: "The 95th percentile demo response latency is above one second."
