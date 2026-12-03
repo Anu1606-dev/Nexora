@@ -70,6 +70,9 @@ jobs:
     name: AI Engine Tests
     runs-on: ubuntu-latest
 
+    env:
+      GEMINI_API_KEY: ci-test-key
+
     defaults:
       run:
         working-directory: ai-engine
@@ -119,11 +122,24 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Scan repository for vulnerabilities and misconfigurations
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
           scanners: vuln,misconfig
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Build incident API image for security scan
+        run: docker build -t nexora-incident-api:ci ./app/incident-api
+
+      - name: Scan incident API Docker image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: image
+          image-ref: nexora-incident-api:ci
+          scanners: vuln
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"

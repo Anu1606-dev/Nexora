@@ -1,10 +1,19 @@
 FROM node:26-bookworm-slim
 
+# Apply available Debian security updates.
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+
+
 WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm ci --omit=dev
+# Install production dependencies, then remove npm from the runtime image.
+RUN npm ci --omit=dev \
+    && rm -rf /usr/local/lib/node_modules/npm \
+    && rm -f /usr/local/bin/npm /usr/local/bin/npx
 
 COPY --chown=node:node src ./src
 
