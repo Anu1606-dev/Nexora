@@ -1,7 +1,20 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-const API = "/backend";
-const AI = "/ai";
+const trimTrailingSlash = value => value?.replace(/\/+$/, "") || "";
+
+const API =
+  trimTrailingSlash(import.meta.env.VITE_INCIDENT_API_URL) || "/backend";
+
+const AI =
+  trimTrailingSlash(import.meta.env.VITE_AI_ENGINE_URL) || "/ai";
+
+const GRAFANA_URL =
+  trimTrailingSlash(import.meta.env.VITE_GRAFANA_URL) ||
+  (import.meta.env.DEV ? "http://localhost:3001" : "");
+
+const PROMETHEUS_URL =
+  trimTrailingSlash(import.meta.env.VITE_PROMETHEUS_URL) ||
+  (import.meta.env.DEV ? "http://localhost:9090" : "");
 
 const SCENARIOS = [
   {
@@ -240,20 +253,24 @@ function App() {
         </a>
 
         <div className="sidebar-label monitoring-label">OBSERVABILITY</div>
-        <a className="nav-item" href="http://localhost:3001" target="_blank" rel="noreferrer">
-          <span>▥</span> Grafana <span className="external">↗</span>
-        </a>
-        <a className="nav-item" href="http://localhost:9090" target="_blank" rel="noreferrer">
-          <span>⌗</span> Prometheus <span className="external">↗</span>
-        </a>
+        {GRAFANA_URL && (
+          <a className="nav-item" href={GRAFANA_URL} target="_blank" rel="noreferrer">
+            <span>▥</span> Grafana <span className="external">↗</span>
+          </a>
+        )}
+        {PROMETHEUS_URL && (
+          <a className="nav-item" href={PROMETHEUS_URL} target="_blank" rel="noreferrer">
+            <span>⌗</span> Prometheus <span className="external">↗</span>
+          </a>
+        )}
 
         <div className="sidebar-bottom">
           <div className="sidebar-status">
             <span className="status-dot" />
-            Local environment
+            {import.meta.env.DEV ? "Local environment" : "Hosted environment"}
           </div>
           <p>Turning operational signals into actionable intelligence.</p>
-          <small>NEXORA · DEVELOPMENT BUILD</small>
+          <small>NEXORA · {import.meta.env.DEV ? "DEVELOPMENT" : "HOSTED"} BUILD</small>
         </div>
       </aside>
 
@@ -322,16 +339,20 @@ function App() {
               <span className={`service-indicator ${aiHealth?.status === "healthy" ? "up" : "down"}`} />
               <div><strong>AI Engine</strong><small>{aiHealth?.status || "Checking…"}</small></div>
             </div>
-            <div className="service-item">
-              <span className="service-indicator up" />
-              <div><strong>Grafana</strong><small>Open dashboard ↗</small></div>
-              <a href="http://localhost:3001" target="_blank" rel="noreferrer" aria-label="Open Grafana">↗</a>
-            </div>
-            <div className="service-item">
-              <span className="service-indicator up" />
-              <div><strong>Prometheus</strong><small>Open metrics ↗</small></div>
-              <a href="http://localhost:9090" target="_blank" rel="noreferrer" aria-label="Open Prometheus">↗</a>
-            </div>
+            {GRAFANA_URL && (
+              <div className="service-item">
+                <span className="service-indicator up" />
+                <div><strong>Grafana</strong><small>Open dashboard ↗</small></div>
+                <a href={GRAFANA_URL} target="_blank" rel="noreferrer" aria-label="Open Grafana">↗</a>
+              </div>
+            )}
+            {PROMETHEUS_URL && (
+              <div className="service-item">
+                <span className="service-indicator up" />
+                <div><strong>Prometheus</strong><small>Open metrics ↗</small></div>
+                <a href={PROMETHEUS_URL} target="_blank" rel="noreferrer" aria-label="Open Prometheus">↗</a>
+              </div>
+            )}
           </div>
           {aiHealth && (
             <p className="service-footnote">
