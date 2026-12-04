@@ -9,6 +9,41 @@ require("dotenv").config({
 
 const app = express();
 
+const allowedOrigins = (
+  process.env.CORS_ORIGINS ||
+  (process.env.NODE_ENV === "production"
+    ? ""
+    : "http://localhost:5173,http://127.0.0.1:5173")
+)
+  .split(",")
+  .map(origin => origin.trim())
+  .filter(Boolean);
+
+// Restrict browser access to explicitly configured dashboard origins.
+app.use((req, res, next) => {
+  const origin = req.get("Origin");
+
+  res.vary("Origin");
+
+  if (origin && !allowedOrigins.includes(origin)) {
+    return res.status(403).json({
+      error: "Origin is not allowed by the Nexora API."
+    });
+  }
+
+  if (origin) {
+    res.set("Access-Control-Allow-Origin", origin);
+    res.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.set("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  }
+
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
+
 const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || "127.0.0.1";
 

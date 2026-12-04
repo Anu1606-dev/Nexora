@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: nexora-incident-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./app/incident-api/Dockerfile
+    dockerContext: ./app/incident-api
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+  - type: web
+    name: nexora-ai-engine
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./ai-engine/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
