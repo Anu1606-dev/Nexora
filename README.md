@@ -2,71 +2,62 @@
 
 ### Turning operational signals into actionable intelligence.
 
-Nexora is an Operational Intelligence Platform designed to help
-teams monitor services, identify incidents, investigate operational
-evidence, and generate AI-assisted troubleshooting recommendations.
+Nexora combines service monitoring, incident management, and retrieval-augmented AI investigation in an Operational Intelligence Platform.
 
-## Core Capabilities
+## Live Demo
 
-- Service health and operational monitoring
-- Incident detection and tracking
-- Prometheus metrics and alerting
-- AI-assisted incident investigation
-- Retrieval-Augmented Generation (RAG) using troubleshooting runbooks
-- Evidence-grounded recommendations
-- Centralized incident operations dashboard
+- Dashboard: https://nexora-28s.pages.dev/
+- Incident API: https://nexora-incident-api.onrender.com/health
+- AI Engine: https://nexora-ai-engine-oregon.onrender.com/health
+- Source: https://github.com/Anu1606-dev/Nexora
 
-## Technology Stack
+## Features
 
-| Component | Technology |
-|---|---|
-| Incident Management API | Node.js, Express |
-| AI Engine | Python, FastAPI |
-| AI Analysis | Google Gemini API |
-| Retrieval | FastEmbed |
-| Monitoring | Prometheus |
-| Visualization | Grafana |
-| Containerization | Docker, Docker Compose |
-| CI/CD | GitHub Actions |
-| Security Scanning | Trivy |
+- Simulated incident creation and tracking
+- Prometheus metrics and alert rules
+- Gemini-powered incident investigation
+- FastEmbed runbook retrieval (RAG)
+- Evidence-grounded findings and recommendations
+- Docker Compose, GitHub Actions CI, and Trivy scanning
 
-## Project Structure
+## Technology
 
-    Nexora/
-    ├── app/
-    │   ├── incident-api/
-    │   └── dashboard/
-    ├── ai-engine/
-    │   ├── src/
-    │   ├── knowledge-base/
-    │   └── tests/
-    ├── monitoring/
-    │   ├── prometheus/
-    │   └── grafana/
-    ├── incident-scenarios/
-    ├── scripts/
-    ├── tests/
-    ├── docs/
-    │   ├── architecture/
-    │   └── incident-reports/
-    ├── .env.example
-    ├── .gitignore
-    └── README.md
+React 19, Vite 7, Node.js, Express, Python, FastAPI, Google Gemini, FastEmbed, Prometheus, Grafana, Docker, GitHub Actions, Trivy, Cloudflare Pages, and Render.
 
-## Development Approach
+## Architecture
 
-Nexora is being developed as a local-first portfolio project.
-It uses controlled synthetic incidents and local infrastructure
-to demonstrate monitoring, incident management, automation,
-and AI-assisted troubleshooting.
+See [Architecture Documentation](docs/architecture/architecture.md).
 
-## Project Status
+## Run Locally
 
-Currently under development.
+Prerequisites: Docker Desktop, Node.js/npm, Python/pip.
 
-## Important Limitations
+1. Configure the root `.env` with `GEMINI_API_KEY`. Create it from `.env.example` only if `.env` does not already exist. Never overwrite an existing key.
+2. From the repository root, run `docker compose up -d` for the Incident API and monitoring services.
+3. From `ai-engine`, activate `.venv`, install `requirements.txt`, and run `uvicorn src.main:app --host 0.0.0.0 --port 8000`.
+4. From `app/dashboard`, run `npm ci`, then `VITE_INCIDENT_API_URL=http://localhost:3002 VITE_AI_ENGINE_URL=http://localhost:8000 npm run dev`.
 
-- AI recommendations are advisory, not autonomous remediation.
-- Incident scenarios use synthetic data.
+## Local URLs
+
+- Dashboard: http://localhost:5173
+- Incident API: http://localhost:3002
+- AI Engine: http://localhost:8000
+- Prometheus: http://localhost:9090
+- Grafana: http://localhost:3001
+
+## Scope and Limitations
+
+- Incidents are simulated; no production infrastructure is monitored.
+- Incident records are stored in memory and lost when the API restarts.
+- AI output is advisory; no automated remediation is performed.
+- Prometheus and Grafana are configured for local monitoring.
+- Free hosting services may sleep when inactive and have resource limits.
 - No production AWS deployment is claimed.
-- AI analysis will depend on API availability and configured quotas.
+
+## Further Documentation
+
+- [Architecture](docs/architecture/architecture.md)
+- [API Reference](docs/api-reference.md)
+- [Deployment Guide](docs/deployment.md)
+- [Sample Investigation](docs/sample-investigation.md)
+- [Portfolio and Interview Notes](docs/portfolio-and-interview.md)
