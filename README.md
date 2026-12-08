@@ -11,6 +11,29 @@ Nexora combines service monitoring, incident management, and retrieval-augmented
 - AI Engine: https://nexora-ai-engine-oregon.onrender.com/health
 - Source: https://github.com/Anu1606-dev/Nexora
 
+## Project Screenshots
+
+The following screenshots showcase the Nexora dashboard and application workflow.
+
+<table>
+  <tr>
+    <td align="center"><strong>Screenshot 1</strong><br><img src="docs/screenshots/Screenshot%202026-12-08%20102051.png" width="100%" alt="Nexora screenshot 1"></td>
+    <td align="center"><strong>Screenshot 2</strong><br><img src="docs/screenshots/Screenshot%202026-12-08%20102143.png" width="100%" alt="Nexora screenshot 2"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Screenshot 3</strong><br><img src="docs/screenshots/Screenshot%202026-12-08%20102242.png" width="100%" alt="Nexora screenshot 3"></td>
+    <td align="center"><strong>Screenshot 4</strong><br><img src="docs/screenshots/Screenshot%202026-12-08%20102444.png" width="100%" alt="Nexora screenshot 4"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Screenshot 5</strong><br><img src="docs/screenshots/Screenshot%202026-12-08%20102509.png" width="100%" alt="Nexora screenshot 5"></td>
+    <td align="center"><strong>Screenshot 6</strong><br><img src="docs/screenshots/Screenshot%202026-12-08%20102535.png" width="100%" alt="Nexora screenshot 6"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Screenshot 7</strong><br><img src="docs/screenshots/Screenshot%202026-12-08%20102706.png" width="100%" alt="Nexora screenshot 7"></td>
+    <td></td>
+  </tr>
+</table>
+
 ## Features
 
 - Simulated incident creation and tracking
